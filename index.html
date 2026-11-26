@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KANTAR — Spor & Osmanlı Serisi | Özel Tasarım Stüdyosu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #0b0c10;
+      color: #f8fafc;
+      scroll-behavior: smooth;
+    }
+    .font-ottoman { font-family: 'Cinzel', serif; }
+    .gold-gradient {
+      background: linear-gradient(135deg, #f3d27a 0%, #d4af37 45%, #9e7716 100%);
+    }
+    .gold-text {
+      background: linear-gradient(135deg, #f7df9c 0%, #d4af37 50%, #b38728 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glass-nav {
+      background: rgba(11, 12, 16, 0.85);
+      backdrop-filter: blur(14px);
+    }
+    .tshirt-shadow {
+      filter: drop-shadow(0 22px 28px rgba(0, 0, 0, 0.65));
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-black">
+
+  <!-- Üst Duyuru Bandı -->
+  <div class="bg-amber-500 text-slate-950 text-xs font-bold py-2 px-4 text-center tracking-wide">
+    KANTAR KOLEKSİYONU • FATİH, YAVUZ & TUĞRA SERİSİ + KENDİN TASARLA STÜDYOSU AKTİF
+  </div>
+
+  <!-- Navigasyon -->
+  <header class="glass-nav sticky top-0 z-40 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <a href="#" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-lg gold-gradient flex items-center justify-center text-slate-950 shadow-lg group-hover:scale-105 transition">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 3v18M6 7h12M4 7l-2 6h4l-2-6zm16 0l-2 6h4l-2-6zM8 21h8"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-extrabold tracking-widest text-lg text-white">KANTAR</span>
+          <span class="block text-[10px] uppercase tracking-[0.22em] text-amber-400 -mt-1">Spor & Miras</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-300">
+        <a href="#koleksiyon" class="hover:text-amber-400 transition">Koleksiyonlar</a>
+        <a href="#koleksiyon" onclick="setCategory('osmanli')" class="hover:text-amber-400 transition">Osmanlı Serisi</a>
+        <a href="#koleksiyon" onclick="setCategory('spor')" class="hover:text-amber-400 transition">Kantar Spor</a>
+        <a href="#tasarla" class="text-amber-400 hover:text-amber-300 transition">Kendin Tasarla</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="toggleAdmin(true)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+          <span>Yönetim</span>
+        </button>
+        <button onclick="toggleCart(true)" class="relative inline-flex items-center gap-2 px-4 py-2 rounded-lg gold-gradient text-slate-950 text-xs font-extrabold uppercase tracking-wider shadow-lg hover:brightness-110 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+          </svg>
+          <span>Sepet</span>
+          <span id="cart-count" class="bg-slate-950 text-amber-400 text-[11px] font-black px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Alanı -->
+  <section class="relative overflow-hidden border-b border-white/10 bg-gradient-to-b from-[#131620] via-[#0d0f16] to-[#0b0c10]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold uppercase tracking-widest">
+          Denge, Güç ve Tarih Tek Çatıda
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08]">
+          Tarihin Ağırlığı, <br />
+          <span class="gold-text">Sporun Gücü</span> ve Senin Tasarımın.
+        </h1>
+        <p class="text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed">
+          <strong class="text-white">Kantar</strong> ile Fatih Sultan Mehmet, Yavuz Sultan Selim ve Osmanlı Tuğrası temalı özel baskıları keşfet; <strong class="text-white">Kantar Spor</strong> performans tişörtlerini incele ya da kendi tişörtünü saniyeler içinde canlı tasarla.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#koleksiyon" class="px-6 py-3.5 rounded-xl gold-gradient text-slate-950 font-extrabold text-sm uppercase tracking-wider shadow-xl hover:brightness-110 transition">
+            Koleksiyonu Keşfet
+          </a>
+          <a href="#tasarla" class="px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-bold text-sm uppercase tracking-wider transition">
+            Canlı Tasarım Stüdyosu →
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+        <div onclick="focusProduct('fatih')" class="cursor-pointer group rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-amber-500/25 p-5 hover:border-amber-400/60 transition">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Osmanlı Serisi</span>
+          <div class="my-4 flex justify-center">
+            <div id="hero-svg-fatih" class="w-32 h-36 group-hover:scale-105 transition"></div>
+          </div>
+          <h3 class="font-bold text-sm text-white">Fatih Sultan Mehmet</h3>
+          <p class="text-xs text-slate-400 mt-0.5">1453 Varak Baskı • 749 ₺</p>
+        </div>
+
+        <div onclick="focusProduct('spor-kantar')" class="cursor-pointer group rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-white/10 p-5 hover:border-amber-400/50 transition mt-6">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-400">Kantar Spor</span>
+          <div class="my-4 flex justify-center">
+            <div id="hero-svg-spor" class="w-32 h-36 group-hover:scale-105 transition"></div>
+          </div>
+          <h3 class="font-bold text-sm text-white">Kantar Heavyweight</h3>
+          <p class="text-xs text-slate-400 mt-0.5">Antrenman Serisi • 649 ₺</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Koleksiyon Vitrini -->
+  <section id="koleksiyon" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Katalog</span>
+        <h2 class="text-3xl sm:text-4xl font-black mt-1">Öne Çıkan Tişörtler</h2>
+      </div>
+
+      <div id="category-tabs" class="inline-flex p-1 rounded-xl bg-white/5 border border-white/10 self-start"></div>
+    </div>
+
+    <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+  </section>
+
+  <!-- Kendin Tasarla Stüdyosu -->
+  <section id="tasarla" class="border-t border-white/10 bg-[#0e1118] py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-amber-400">Kantar Custom Studio</span>
+        <h2 class="text-3xl sm:text-4xl font-black mt-1">Kendi Tişörtünü Tasarla</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-2">
+          Tişört rengini ve kesimini seç; Fatih, Yavuz veya Osmanlı Tuğrası amblemlerinden ekle, dilediğin yazıyı yaz ya da kendi görselini yükle.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-6 rounded-2xl bg-gradient-to-b from-[#171b26] to-[#10131b] border border-white/10 p-6 sm:p-8 flex flex-col items-center">
+          <div class="w-full flex items-center justify-between text-xs text-slate-400 mb-4">
+            <span id="studio-fit-label" class="font-bold uppercase tracking-wider text-amber-400">Oversize Kesim</span>
+            <span id="studio-color-label">Koyu Siyah</span>
+          </div>
+
+          <div class="relative w-72 sm:w-80 h-88 flex items-center justify-center tshirt-shadow select-none">
+            <svg id="custom-tshirt-svg" viewBox="0 0 320 360" class="w-full h-full">
+              <path id="tshirt-shape"
+                d="M95 36 L128 24 Q160 44 192 24 L225 36 L296 86 L266 136 L232 114 L232 332 L88 332 L88 114 L54 136 L24 86 Z"
+                fill="#14161c" stroke="rgba(255,255,255,0.16)" stroke-width="2.5" stroke-linejoin="round" />
+              <path d="M128 24 Q160 52 192 24" fill="none" stroke="rgba(0,0,0,0.45)" stroke-width="6" stroke-linecap="round" />
+            </svg>
+
+            <div class="absolute inset-0 flex flex-col items-center justify-center pt-6 px-12 pointer-events-none text-center">
+              <div id="custom-badge-container" class="w-24 h-24 flex items-center justify-center mb-2"></div>
+              <img id="custom-uploaded-img" src="" alt="" class="max-h-24 max-w-[110px] object-contain rounded hidden mb-2" />
+              <div id="custom-text-preview" class="font-ottoman font-bold tracking-wider uppercase break-words max-w-[155px]" style="color:#eab308; font-size:18px;">
+                KANTAR
+              </div>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-slate-500 mt-4">Önizleme temsili baskı yerleşimidir. Siparişte seçtiğin tüm detaylar kaydedilir.</p>
+        </div>
+
+        <div class="lg:col-span-6 rounded-2xl bg-[#131722] border border-white/10 p-6 sm:p-8 space-y-6">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-3">1. Tişört Rengi</label>
+            <div class="flex flex-wrap gap-3" id="color-swatches"></div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">2. Kalıp</label>
+              <select id="custom-fit" onchange="updateStudio()" class="w-full rounded-xl bg-slate-950 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:border-amber-400 outline-none">
+                <option value="Oversize Kesim">Oversize Kesim</option>
+                <option value="Regular Fit">Regular Fit</option>
+                <option value="Dry-Fit Spor">Dry-Fit Spor</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">3. Beden</label>
+              <select id="custom-size" class="w-full rounded-xl bg-slate-950 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:border-amber-400 outline-none">
+                <option value="S">S</option>
+                <option value="M">M</option>
+                <option value="L" selected>L</option>
+                <option value="XL">XL</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-3">4. Hazır Amblem (Osmanlı & Spor)</label>
+            <div class="grid grid-cols-4 gap-2.5" id="badge-options"></div>
+          </div>
+
+          <div class="space-y-3">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300">5. Tişört Yazısı</label>
+            <input id="custom-text" type="text" maxlength="26" value="KANTAR" oninput="updateStudio()" placeholder="Tişörte yazılacak metin..."
+              class="w-full rounded-xl bg-slate-950 border border-white/15 px-4 py-2.5 text-sm text-white focus:border-amber-400 outline-none" />
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-slate-400">Yazı Rengi:</span>
+                <input id="custom-text-color" type="color" value="#eab308" oninput="updateStudio()" class="w-8 h-8 rounded cursor-pointer bg-transparent border-0" />
+              </div>
+              <div class="flex items-center gap-2 flex-1 max-w-[200px]">
+                <span class="text-xs text-slate-400">Boyut:</span>
+                <input id="custom-font-size" type="range" min="12" max="28" value="18" oninput="updateStudio()" class="w-full accent-amber-400" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">6. Kendi Görselini Yükle (Opsiyonel)</label>
+            <input id="custom-image-input" type="file" accept="image/*" onchange="handleImageUpload(event)"
+              class="block w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-white/10 file:text-white hover:file:bg-white/20 cursor-pointer" />
+          </div>
+
+          <div class="pt-2 border-t border-white/10 flex items-center justify-between gap-4">
+            <div>
+              <span class="block text-xs text-slate-400">Özel Tasarım Fiyatı</span>
+              <span class="text-2xl font-black text-amber-400">849 ₺</span>
+            </div>
+            <button onclick="addCustomToCart()" class="px-6 py-3.5 rounded-xl gold-gradient text-slate-950 font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg hover:brightness-110 transition cursor-pointer">
+              Özel Tasarımı Sepete Ekle
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-10 text-center text-xs text-slate-500">
+    <p class="font-bold text-slate-300 tracking-widest uppercase mb-1">KANTAR — Spor & Osmanlı Serisi</p>
+    <p>© 2026 Kantar. Tüm hakları saklıdır.</p>
+  </footer>
+
+  <!-- Sepet ve Sipariş Çekmecesi -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/70 backdrop-blur-xs"></div>
+    <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-[#121620] border-l border-white/10 p-6 flex flex-col justify-between shadow-2xl overflow-y-auto">
+      <div class="space-y-6">
+        <div class="flex items-center justify-between pb-4 border-b border-white/10">
+          <h3 class="text-lg font-extrabold tracking-wide">Sepetim ve Sipariş</h3>
+          <button onclick="toggleCart(false)" class="text-slate-400 hover:text-white text-xl font-bold px-2 cursor-pointer">✕</button>
+        </div>
+
+        <div id="cart-items" class="space-y-3 max-h-56 overflow-y-auto pr-1"></div>
+
+        <!-- Sipariş Formu -->
+        <form id="order-form" onsubmit="submitOrder(event)" class="rounded-xl bg-[#0c0f16] border border-white/10 p-4 space-y-3">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Teslimat ve Sipariş Bilgileri</h4>
+
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Ad Soyad *</label>
+            <input id="order-name" type="text" required placeholder="Adınız Soyadınız"
+              class="w-full rounded-lg bg-slate-950 border border-white/15 px-3 py-2 text-xs text-white outline-none focus:border-amber-400" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Telefon *</label>
+              <input id="order-phone" type="tel" required placeholder="05XX XXX XX XX"
+                class="w-full rounded-lg bg-slate-950 border border-white/15 px-3 py-2 text-xs text-white outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Şehir *</label>
+              <input id="order-city" type="text" required placeholder="Örn: Trabzon / Ankara"
+                class="w-full rounded-lg bg-slate-950 border border-white/15 px-3 py-2 text-xs text-white outline-none focus:border-amber-400" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Açık Adres *</label>
+            <textarea id="order-address" rows="2" required placeholder="Mahalle, sokak, bina/kapı no..."
+              class="w-full rounded-lg bg-slate-950 border border-white/15 px-3 py-2 text-xs text-white outline-none focus:border-amber-400 resize-none"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Sipariş Notu (Opsiyonel)</label>
+            <input id="order-note" type="text" placeholder="Baskı konumu, kargo notu vb."
+              class="w-full rounded-lg bg-slate-950 border border-white/15 px-3 py-2 text-xs text-white outline-none focus:border-amber-400" />
+          </div>
+
+          <div class="pt-2 border-t border-white/10 flex items-center justify-between text-sm font-bold">
+            <span class="text-slate-300">Toplam Tutar</span>
+            <span id="cart-total" class="text-lg font-black text-amber-400">0 ₺</span>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl gold-gradient text-slate-950 font-black text-xs uppercase tracking-wider hover:brightness-110 transition cursor-pointer">
+            Siparişi Oluştur (WhatsApp'a Aktar)
+          </button>
+        </form>
+
+        <div id="order-feedback" class="hidden rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-3.5 text-xs text-emerald-200 space-y-2"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Ürün Yönetim Paneli Modalı -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+    <div onclick="toggleAdmin(false)" class="fixed inset-0 bg-black/75 backdrop-blur-xs"></div>
+    <div class="relative min-h-full flex items-center justify-center p-4">
+      <div class="relative w-full max-w-4xl rounded-2xl bg-[#121620] border border-white/15 p-6 sm:p-8 shadow-2xl space-y-8">
+        <div class="flex items-center justify-between pb-4 border-b border-white/10">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400">Kantar Mağaza Yönetimi</span>
+            <h3 class="text-xl sm:text-2xl font-black text-white">Ürün Yönetim Paneli</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="resetDefaultProducts()" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-300 cursor-pointer">
+              Varsayılana Dön
+            </button>
+            <button onclick="toggleAdmin(false)" class="text-slate-400 hover:text-white text-xl font-bold px-2 cursor-pointer">✕</button>
+          </div>
+        </div>
+
+        <form onsubmit="handleAddProduct(event)" class="rounded-xl bg-[#0d1017] border border-white/10 p-5 space-y-4">
+          <h4 class="text-sm font-extrabold uppercase tracking-wider text-amber-400">Yeni Tişört Ekle</h4>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Tişört Adı</label>
+              <input id="new-prod-name" type="text" required placeholder="Örn: Kanuni 1520"
+                class="w-full rounded-lg bg-slate-950 border border-white/15 px-3 py-2 text-xs text-white outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Koleksiyon</label>
+              <select id="new-prod-cat" class="w-full rounded-lg bg-slate-950 border border-white/15 px-3 py-2 text-xs text-white outline-none focus:border-amber-400">
+                <option value="osmanli">Osmanlı Serisi</option>
+                <option value="spor">Kantar Spor</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Fiyat (₺)</label>
+              <input id="new-prod-price" type="number" min="1" required value="799"
+                class="w-full rounded-lg bg-slate-950 border border-white/15 px-3 py-2 text-xs text-white outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Baskı Deseni</label>
+              <select id="new-prod-art" class="w-full rounded-lg bg-slate-950 border border-white/15 px-3 py-2 text-xs text-white outline-none focus:border-amber-400">
+                <option value="fatih">Fatih Sultan Mehmet</option>
+                <option value="yavuz">Yavuz Sultan Selim</option>
+                <option value="tugra">Osmanlı Tuğrası</option>
+                <option value="sporKantar">Kantar Spor</option>
+                <option value="sporTempo">Tempo // 01</option>
+                <option value="sporRetro">Athletic 99</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-12 gap-3.5 items-end">
+            <div class="sm:col-span-3">
+              <label class="block text-[11px] text-slate-400 mb-1">Tişört Rengi</label>
+              <input id="new-prod-color" type="color" value="#14161c" class="w-full h-9 rounded-lg bg-slate-950 border border-white/15 px-1 cursor-pointer" />
+            </div>
+            <div class="sm:col-span-6">
+              <label class="block text-[11px] text-slate-400 mb-1">Kısa Açıklama</label>
+              <input id="new-prod-desc" type="text" required placeholder="Kumaş, kesim veya baskı detayı..."
+                class="w-full rounded-lg bg-slate-950 border border-white/15 px-3 py-2 text-xs text-white outline-none focus:border-amber-400" />
+            </div>
+            <div class="sm:col-span-3">
+              <button type="submit" class="w-full py-2.5 px-4 rounded-lg gold-gradient text-slate-950 font-extrabold text-xs uppercase tracking-wider hover:brightness-110 transition cursor-pointer">
+                + Ürün Ekle
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div class="space-y-3">
+          <h4 class="text-sm font-extrabold uppercase tracking-wider text-slate-300">Mevcut Ürünler</h4>
+          <div id="admin-product-list" class="space-y-2.5 max-h-80 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'kantar_products_v1';
+    const ORDERS_KEY = 'kantar_orders_v1';
+    // Kendi WhatsApp numaranı ülke koduyla yaz (ör: '905551112233'). Boş bırakılırsa mesajı kopyalama/görüntüleme modunda açar.
+    const WHATSAPP_NUMBER = '';
+
+    const ARTWORKS = {
+      fatih: `
+        <svg viewBox="0 0 120 120" class="w-full h-full">
+          <circle cx="60" cy="60" r="54" fill="none" stroke="#eab308" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.65"/>
+          <path d="M36 46 C36 22, 84 22, 84 46 L88 54 L32 54 Z" fill="#eab308"/>
+          <path d="M40 46 Q60 38 80 46" fill="none" stroke="#451a03" stroke-width="2.5"/>
+          <path d="M58 14 A8 8 0 1 0 65 24 A6.5 6.5 0 1 1 58 14 Z" fill="#fde047"/>
+          <path d="M44 54 C44 74, 48 86, 60 96 C72 86, 76 74, 76 54 Z" fill="#f8fafc" opacity="0.92"/>
+          <path d="M48 64 L56 64 M64 64 L72 64" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="60" y="111" text-anchor="middle" fill="#eab308" font-size="10" font-weight="bold" letter-spacing="2">FATİH • 1453</text>
+        </svg>
+      `,
+      yavuz: `
+        <svg viewBox="0 0 120 120" class="w-full h-full">
+          <polygon points="60,8 106,34 106,86 60,112 14,86 14,34" fill="none" stroke="#f59e0b" stroke-width="1.8" opacity="0.75"/>
+          <path d="M60 14 Q76 22 68 36 Q56 28 60 14 Z" fill="#fde047"/>
+          <path d="M34 48 C34 30, 86 30, 86 48 L82 56 L38 56 Z" fill="#f59e0b"/>
+          <path d="M46 68 Q60 62 74 68" fill="none" stroke="#fef08a" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M42 56 C42 78, 50 90, 60 96 C70 90, 78 78, 78 56" fill="none" stroke="#fef08a" stroke-width="2"/>
+          <text x="60" y="106" text-anchor="middle" fill="#fde047" font-size="9" font-weight="bold" letter-spacing="1.5">YAVUZ SULTAN SELİM</text>
+        </svg>
+      `,
+      tugra: `
+        <svg viewBox="0 0 120 120" class="w-full h-full">
+          <line x1="78" y1="22" x2="78" y2="74" stroke="#eab308" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="87" y1="22" x2="87" y2="74" stroke="#eab308" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="96" y1="26" x2="96" y2="74" stroke="#eab308" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="42" cy="54" rx="18" ry="11" fill="none" stroke="#eab308" stroke-width="3"/>
+          <ellipse cx="47" cy="54" rx="11" ry="7" fill="none" stroke="#fde047" stroke-width="2"/>
+          <path d="M22 74 Q60 66 102 74 Q84 86 52 82 Q34 80 22 74 Z" fill="#eab308"/>
+          <path d="M96 42 C108 46, 108 62, 96 66" fill="none" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="60" y="103" text-anchor="middle" fill="#eab308" font-size="9.5" font-weight="bold" letter-spacing="2.5">TUĞRA-I HÜMAYUN</text>
+        </svg>
+      `,
+      sporKantar: `
+        <svg viewBox="0 0 120 120" class="w-full h-full">
+          <rect x="16" y="16" width="88" height="88" rx="16" fill="none" stroke="#34d399" stroke-width="2" opacity="0.6"/>
+          <path d="M60 28 V86 M34 42 H86 M34 42 L24 66 H44 Z M86 42 L76 66 H96 Z M44 86 H76" stroke="#34d399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <text x="60" y="100" text-anchor="middle" fill="#f8fafc" font-size="9" font-weight="900" letter-spacing="2">KANTAR SPOR</text>
+        </svg>
+      `,
+      sporTempo: `
+        <svg viewBox="0 0 120 120" class="w-full h-full">
+          <path d="M20 72 L46 42 L64 62 L98 28" fill="none" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="80,28 98,28 98,46" fill="none" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="60" y="92" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="900" letter-spacing="2">TEMPO // 01</text>
+        </svg>
+      `,
+      sporRetro: `
+        <svg viewBox="0 0 120 120" class="w-full h-full">
+          <circle cx="60" cy="56" r="32" fill="none" stroke="#fb7185" stroke-width="3"/>
+          <text x="60" y="64" text-anchor="middle" fill="#fb7185" font-size="26" font-weight="900">99</text>
+          <text x="60" y="102" text-anchor="middle" fill="#e2e8f0" font-size="8.5" font-weight="800" letter-spacing="2">ATHLETIC CLUB</text>
+        </svg>
+      `,
+      none: ``
+    };
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'fatih',
+        name: 'Fatih Sultan Mehmet 1453',
+        category: 'osmanli',
+        badge: 'Osmanlı Serisi',
+        shirtColor: '#111318',
+        price: 749,
+        artKey: 'fatih',
+        desc: '1453 ruhunu taşıyan altın varak stilize portre baskılı %100 pamuk oversize tişört.'
+      },
+      {
+        id: 'yavuz',
+        name: 'Yavuz Sultan Selim Cihan',
+        category: 'osmanli',
+        badge: 'Osmanlı Serisi',
+        shirtColor: '#3b0d16',
+        price: 749,
+        artKey: 'yavuz',
+        desc: 'Osmanlı bordosu zemin üzerine sorguç ve bıyık detaylı özel altın baskı.'
+      },
+      {
+        id: 'tugra',
+        name: 'Osmanlı Tuğrası Miras',
+        category: 'osmanli',
+        badge: 'Osmanlı Serisi',
+        shirtColor: '#12151c',
+        price: 769,
+        artKey: 'tugra',
+        desc: 'Klasik tuğra hat formunun modern sokak kesimiyle buluştuğu özel tasarım.'
+      },
+      {
+        id: 'spor-kantar',
+        name: 'Kantar Heavyweight Pro',
+        category: 'spor',
+        badge: 'Kantar Spor',
+        shirtColor: '#0f172a',
+        price: 649,
+        artKey: 'sporKantar',
+        desc: 'Denge ve güç vurgulu kantar amblemiyle yüksek formda antrenman tişörtü.'
+      },
+      {
+        id: 'spor-tempo',
+        name: 'Kantar Tempo Dry-Fit',
+        category: 'spor',
+        badge: 'Kantar Spor',
+        shirtColor: '#111827',
+        price: 629,
+        artKey: 'sporTempo',
+        desc: 'Hafif ve nefes alabilen dokusuyla koşu ve kondisyon seanslarına uygun tasarım.'
+      },
+      {
+        id: 'spor-retro',
+        name: 'Kantar Athletic 99',
+        category: 'spor',
+        badge: 'Kantar Spor',
+        shirtColor: '#18181b',
+        price: 659,
+        artKey: 'sporRetro',
+        desc: 'Retro forma numarası ve kulüp estetiğini birleştiren günlük & spor tişört.'
+      }
+    ];
+
+    function loadProducts() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return DEFAULT_PRODUCTS.map((p) => ({ ...p }));
+    }
+
+    function saveProducts() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(PRODUCTS));
+      } catch (e) {}
+    }
+
+    let PRODUCTS = loadProducts();
+
+    const COLORS = [
+      { name: 'Koyu Siyah', hex: '#14161c' },
+      { name: 'Osmanlı Bordosu', hex: '#3b0d16' },
+      { name: 'Gece Laciverti', hex: '#0f1d36' },
+      { name: 'Orman Yeşili', hex: '#132a22' },
+      { name: 'Klasik Beyaz', hex: '#f1f5f9' }
+    ];
+
+    const BADGES = [
+      { key: 'fatih', label: 'Fatih' },
+      { key: 'yavuz', label: 'Yavuz' },
+      { key: 'tugra', label: 'Tuğra' },
+      { key: 'sporKantar', label: 'Spor' }
+    ];
+
+    let activeCategory = 'all';
+    let selectedColor = COLORS[0];
+    let selectedBadge = 'tugra';
+    let cart = [];
+
+    function renderHeroPreviews() {
+      document.getElementById('hero-svg-fatih').innerHTML = ARTWORKS.fatih;
+      document.getElementById('hero-svg-spor').innerHTML = ARTWORKS.sporKantar;
+    }
+
+    function renderCategoryTabs() {
+      const allCount = PRODUCTS.length;
+      const osmanliCount = PRODUCTS.filter((p) => p.category === 'osmanli').length;
+      const sporCount = PRODUCTS.filter((p) => p.category === 'spor').length;
+
+      const tabs = [
+        { id: 'all', label: `Tümü (${allCount})` },
+        { id: 'osmanli', label: `Osmanlı (${osmanliCount})` },
+        { id: 'spor', label: `Spor (${sporCount})` }
+      ];
+
+      document.getElementById('category-tabs').innerHTML = tabs.map((t) => `
+        <button onclick="setCategory('${t.id}')" class="px-4 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider transition cursor-pointer ${
+          activeCategory === t.id ? 'bg-amber-500 text-slate-950' : 'text-slate-300 hover:text-white'
+        }">${t.label}</button>
+      `).join('');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategoryTabs();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      renderCategoryTabs();
+      const grid = document.getElementById('product-grid');
+      const filtered = activeCategory === 'all'
+        ? PRODUCTS
+        : PRODUCTS.filter((p) => p.category === activeCategory);
+
+      grid.innerHTML = filtered.map((p) => `
+        <div id="card-${p.id}" class="group rounded-2xl bg-[#131722] border border-white/10 hover:border-amber-400/50 p-5 flex flex-col justify-between transition">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md ${
+                p.category === 'osmanli' ? 'bg-amber-500/15 text-amber-300' : 'bg-emerald-500/15 text-emerald-300'
+              }">${p.badge}</span>
+              <span class="text-base font-black text-white">${p.price} ₺</span>
+            </div>
+
+            <div class="relative h-52 rounded-xl bg-gradient-to-b from-white/[0.04] to-transparent flex items-center justify-center mb-4 overflow-hidden">
+              <svg viewBox="0 0 220 220" class="w-44 h-44 tshirt-shadow group-hover:scale-105 transition">
+                <path d="M62 24 L86 16 Q110 30 134 16 L158 24 L204 58 L182 92 L158 76 L158 202 L62 202 L62 76 L38 92 L16 58 Z"
+                  fill="${p.shirtColor}" stroke="rgba(255,255,255,0.16)" stroke-width="2" />
+              </svg>
+              <div class="w-20 h-20 absolute mt-3">${ARTWORKS[p.artKey] || ''}</div>
+            </div>
+
+            <h3 class="text-lg font-extrabold text-white">${p.name}</h3>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">${p.desc}</p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-white/10 flex items-center gap-2">
+            <select id="size-${p.id}" class="rounded-xl bg-slate-950 border border-white/15 px-3 py-2.5 text-xs font-bold text-white outline-none">
+              <option value="S">S</option>
+              <option value="M">M</option>
+              <option value="L" selected>L</option>
+              <option value="XL">XL</option>
+            </select>
+            <button onclick="addProductToCart('${p.id}')" class="flex-1 py-2.5 px-4 rounded-xl gold-gradient text-slate-950 font-extrabold text-xs uppercase tracking-wider hover:brightness-110 transition cursor-pointer">
+              Sepete Ekle
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function focusProduct(id) {
+      setCategory('all');
+      const el = document.getElementById(`card-${id}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('ring-2', 'ring-amber-400');
+        setTimeout(() => el.classList.remove('ring-2', 'ring-amber-400'), 1400);
+      }
+    }
+
+    function toggleAdmin(open) {
+      const modal = document.getElementById('admin-modal');
+      if (open) {
+        renderAdminList();
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function handleAddProduct(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-prod-name').value.trim();
+      const category = document.getElementById('new-prod-cat').value;
+      const price = parseInt(document.getElementById('new-prod-price').value, 10) || 699;
+      const artKey = document.getElementById('new-prod-art').value;
+      const shirtColor = document.getElementById('new-prod-color').value;
+      const desc = document.getElementById('new-prod-desc').value.trim();
+
+      if (!name || !desc) return;
+
+      PRODUCTS.push({
+        id: 'prod-' + Date.now(),
+        name,
+        category,
+        badge: category === 'osmanli' ? 'Osmanlı Serisi' : 'Kantar Spor',
+        shirtColor,
+        price,
+        artKey,
+        desc
+      });
+
+      saveProducts();
+      renderProducts();
+      renderAdminList();
+      e.target.reset();
+      document.getElementById('new-prod-price').value = '799';
+      document.getElementById('new-prod-color').value = '#14161c';
+    }
+
+    function renderAdminList() {
+      const box = document.getElementById('admin-product-list');
+      box.innerHTML = PRODUCTS.map((p) => `
+        <div class="rounded-xl bg-[#0d1017] border border-white/10 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex-1 space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-extrabold text-white">${p.name}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded ${
+                p.category === 'osmanli' ? 'bg-amber-500/15 text-amber-300' : 'bg-emerald-500/15 text-emerald-300'
+              }">${p.badge}</span>
+            </div>
+            <input id="edit-desc-${p.id}" type="text" value="${p.desc.replace(/"/g, '&quot;')}"
+              class="w-full rounded-lg bg-slate-950 border border-white/10 px-2.5 py-1 text-xs text-slate-300 outline-none focus:border-amber-400" />
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <input id="edit-price-${p.id}" type="number" min="1" value="${p.price}"
+              class="w-24 rounded-lg bg-slate-950 border border-white/15 px-2.5 py-1.5 text-xs font-bold text-amber-400 outline-none focus:border-amber-400" />
+            <button onclick="updateProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-xs font-bold cursor-pointer">
+              Kaydet
+            </button>
+            <button onclick="deleteProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-bold cursor-pointer">
+              Sil
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateProduct(id) {
+      const prod = PRODUCTS.find((p) => p.id === id);
+      if (!prod) return;
+      const newPrice = parseInt(document.getElementById(`edit-price-${id}`).value, 10);
+      const newDesc = document.getElementById(`edit-desc-${id}`).value.trim();
+      if (newPrice > 0) prod.price = newPrice;
+      if (newDesc) prod.desc = newDesc;
+      saveProducts();
+      renderProducts();
+      renderAdminList();
+    }
+
+    function deleteProduct(id) {
+      if (PRODUCTS.length <= 1) return;
+      PRODUCTS = PRODUCTS.filter((p) => p.id !== id);
+      saveProducts();
+      renderProducts();
+      renderAdminList();
+    }
+
+    function resetDefaultProducts() {
+      PRODUCTS = DEFAULT_PRODUCTS.map((p) => ({ ...p }));
+      saveProducts();
+      renderProducts();
+      renderAdminList();
+    }
+
+    function initStudioControls() {
+      const swatchBox = document.getElementById('color-swatches');
+      swatchBox.innerHTML = COLORS.map((c, idx) => `
+        <button type="button" onclick="selectColor(${idx})" title="${c.name}"
+          class="w-9 h-9 rounded-full border-2 ${idx === 0 ? 'border-amber-400 scale-110' : 'border-white/20'} transition cursor-pointer"
+          style="background-color:${c.hex}"></button>
+      `).join('');
+
+      const badgeBox = document.getElementById('badge-options');
+      badgeBox.innerHTML = BADGES.map((b) => `
+        <button type="button" onclick="selectBadge('${b.key}')" id="badge-btn-${b.key}"
+          class="py-2 px-3 rounded-xl text-xs font-bold border ${
+            b.key === selectedBadge
+              ? 'bg-amber-500/20 border-amber-400 text-amber-300'
+              : 'bg-slate-950 border-white/10 text-slate-300 hover:border-white/30'
+          } transition cursor-pointer">
+          ${b.label}
+        </button>
+      `).join('');
+
+      updateStudio();
+    }
+
+    function selectColor(idx) {
+      selectedColor = COLORS[idx];
+      const buttons = document.getElementById('color-swatches').children;
+      Array.from(buttons).forEach((btn, i) => {
+        btn.className = `w-9 h-9 rounded-full border-2 ${
+          i === idx ? 'border-amber-400 scale-110' : 'border-white/20'
+        } transition cursor-pointer`;
+      });
+      updateStudio();
+    }
+
+    function selectBadge(key) {
+      selectedBadge = selectedBadge === key ? 'none' : key;
+      BADGES.forEach((b) => {
+        const el = document.getElementById(`badge-btn-${b.key}`);
+        if (b.key === selectedBadge) {
+          el.className = 'py-2 px-3 rounded-xl text-xs font-bold border bg-amber-500/20 border-amber-400 text-amber-300 transition cursor-pointer';
+        } else {
+          el.className = 'py-2 px-3 rounded-xl text-xs font-bold border bg-slate-950 border-white/10 text-slate-300 hover:border-white/30 transition cursor-pointer';
+        }
+      });
+      updateStudio();
+    }
+
+    function updateStudio() {
+      const fit = document.getElementById('custom-fit').value;
+      const text = document.getElementById('custom-text').value;
+      const textColor = document.getElementById('custom-text-color').value;
+      const fontSize = document.getElementById('custom-font-size').value;
+
+      document.getElementById('tshirt-shape').setAttribute('fill', selectedColor.hex);
+      document.getElementById('studio-color-label').textContent = selectedColor.name;
+      document.getElementById('studio-fit-label').textContent = fit;
+      document.getElementById('custom-badge-container').innerHTML = ARTWORKS[selectedBadge] || '';
+
+      const textEl = document.getElementById('custom-text-preview');
+      textEl.textContent = text;
+      textEl.style.color = textColor;
+      textEl.style.fontSize = `${fontSize}px`;
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files[0];
+      const imgEl = document.getElementById('custom-uploaded-img');
+      if (!file) {
+        imgEl.src = '';
+        imgEl.classList.add('hidden');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        imgEl.src = e.target.result;
+        imgEl.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function addProductToCart(id) {
+      const product = PRODUCTS.find((p) => p.id === id);
+      const size = document.getElementById(`size-${id}`).value;
+      cart.push({
+        title: product.name,
+        meta: `${product.badge} • Beden: ${size}`,
+        price: product.price
+      });
+      document.getElementById('order-feedback').classList.add('hidden');
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function addCustomToCart() {
+      const fit = document.getElementById('custom-fit').value;
+      const size = document.getElementById('custom-size').value;
+      const text = document.getElementById('custom-text').value.trim() || 'Yazısız';
+      const badgeLabel = BADGES.find((b) => b.key === selectedBadge)?.label || 'Amblemsiz';
+
+      cart.push({
+        title: `Özel Tasarım (${selectedColor.name})`,
+        meta: `${fit} • Beden: ${size} • Amblem: ${badgeLabel} • Yazı: "${text}"`,
+        price: 849
+      });
+      document.getElementById('order-feedback').classList.add('hidden');
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      document.getElementById('cart-count').textContent = cart.length;
+      const list = document.getElementById('cart-items');
+      const totalEl = document.getElementById('cart-total');
+
+      if (cart.length === 0) {
+        list.innerHTML = '<p class="text-sm text-slate-400 text-center py-6">Sepetin şu an boş. Ürün veya özel tasarım ekleyebilirsin.</p>';
+        totalEl.textContent = '0 ₺';
+        return;
+      }
+
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      totalEl.textContent = `${total} ₺`;
+
+      list.innerHTML = cart.map((item, idx) => `
+        <div class="rounded-xl bg-white/5 border border-white/10 p-3 flex items-start justify-between gap-3">
+          <div>
+            <h4 class="text-xs font-extrabold text-white">${item.title}</h4>
+            <p class="text-[11px] text-slate-400 mt-0.5">${item.meta}</p>
+            <span class="inline-block text-xs font-extrabold text-amber-400 mt-1">${item.price} ₺</span>
+          </div>
+          <button onclick="removeCartItem(${idx})" class="text-slate-400 hover:text-rose-400 text-xs font-bold cursor-pointer">Sil</button>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cart-drawer');
+      if (open) {
+        drawer.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      if (cart.length === 0) {
+        alert('Sepetin boş! Önce en az bir tişört veya özel tasarım ekle.');
+        return;
+      }
+
+      const customerName = document.getElementById('order-name').value.trim();
+      const phone = document.getElementById('order-phone').value.trim();
+      const city = document.getElementById('order-city').value.trim();
+      const address = document.getElementById('order-address').value.trim();
+      const note = document.getElementById('order-note').value.trim();
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+      const itemsText = cart
+        .map((item, i) => `${i + 1}. ${item.title} (${item.meta}) - ${item.price} ₺`)
+        .join('\n');
+
+      const summaryMessage =
+`Yeni KANTAR Siparişi
+--------------------
+Müşteri: ${customerName}
+Telefon: ${phone}
+Şehir: ${city}
+Adres: ${address}
+${note ? `Not: ${note}\n` : ''}
+Ürünler:
+${itemsText}
+
+Toplam: ${total} ₺`;
+
+      try {
+        const prevOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]');
+        prevOrders.unshift({
+          id: 'KNT-' + Date.now().toString().slice(-6),
+          date: new Date().toLocaleString('tr-TR'),
+          customerName,
+          phone,
+          city,
+          address,
+          note,
+          items: [...cart],
+          total
+        });
+        localStorage.setItem(ORDERS_KEY, JSON.stringify(prevOrders));
+      } catch (err) {}
+
+      const cleanPhone = WHATSAPP_NUMBER.replace(/\D/g, '');
+      const waUrl = cleanPhone
+        ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(summaryMessage)}`
+        : `https://wa.me/?text=${encodeURIComponent(summaryMessage)}`;
+
+      const feedback = document.getElementById('order-feedback');
+      feedback.innerHTML = `
+        <p class="font-extrabold text-emerald-300">Sipariş özeti hazırlandı ve kaydedildi!</p>
+        <p class="text-[11px] text-slate-300">Aşağıdaki bağlantı ile WhatsApp üzerinden gönderebilir veya metni kopyalayabilirsin.</p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+            class="px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-[11px] uppercase tracking-wider">
+            WhatsApp'ta Aç
+          </a>
+          <button type="button" onclick="copyOrderSummary(\`${summaryMessage.replace(/`/g, '\\`')}\`)"
+            class="px-3 py-1.5 rounded-lg bg-white/10 text-white font-bold text-[11px] uppercase tracking-wider cursor-pointer">
+            Özeti Kopyala
+          </button>
+        </div>
+      `;
+      feedback.classList.remove('hidden');
+
+      cart = [];
+      updateCartUI();
+      e.target.reset();
+    }
+
+    function copyOrderSummary(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          alert('Sipariş özeti panoya kopyalandı.');
+        });
+      }
+    }
+
+    renderHeroPreviews();
+    renderProducts();
+    initStudioControls();
+    updateCartUI();
+  </script>
+</body>
+</html>
